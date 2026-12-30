@@ -1,7 +1,31 @@
-const version="remote-app-8db1180105b2",files=["./","index.html","style.css","manifest.webmanifest","app.js","forge.svg","apple-touch-icon.png","icon-192.png","icon-512.png","maskable.png","font.woff2"];
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting()))
-self.onactivate=e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('remote-app-')&&k!==version).map(k=>caches.delete(k)))).then(()=>clients.claim()))
-self.onfetch=e=>{
- if(e.request.method==='GET'&&files.some(f=>new URL(f,self.registration.scope).href===e.request.url))
- e.respondWith(caches.open(version).then(c=>c.match(e.request)).then(hit=>hit||fetch(e.request)))
+const version="remote-app-bf236fe5cbc5",files=["./","index.html","style.css","manifest.webmanifest","app.js","forge.svg","apple-touch-icon.png","icon-192.png","icon-512.png","maskable.png","font.woff2"];
+self.oninstall = (e) =>
+  e.waitUntil(
+    caches
+      .open(version)
+      .then((c) => c.addAll(files))
+      .then(() => self.skipWaiting()),
+  )
+self.onactivate = (e) =>
+  e.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys.filter((k) => k.startsWith('remote-app-') && k !== version).map((k) => caches.delete(k)),
+        ),
+      )
+      .then(() => clients.claim()),
+  )
+self.onfetch = (e) => {
+  if (
+    e.request.method === 'GET' &&
+    files.some((f) => new URL(f, self.registration.scope).href === e.request.url)
+  )
+    e.respondWith(
+      caches
+        .open(version)
+        .then((c) => c.match(e.request))
+        .then((hit) => hit || fetch(e.request)),
+    )
 }
