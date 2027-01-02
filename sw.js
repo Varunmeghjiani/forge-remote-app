@@ -1,9 +1,12 @@
-const version="remote-app-bf236fe5cbc5",files=["./","index.html","style.css","manifest.webmanifest","app.js","forge.svg","apple-touch-icon.png","icon-192.png","icon-512.png","maskable.png","font.woff2"];
+const version="remote-app-library-v2-949842adfd2a",files=["./","index.html","style.css","manifest.webmanifest","app.js","forge.svg","apple-touch-icon.png","icon-192.png","icon-512.png","maskable.png","font.woff2"];
 self.oninstall = (e) =>
   e.waitUntil(
     caches
       .open(version)
-      .then((c) => c.addAll(files))
+      // A new shell must not reuse a stale Pages response from the HTTP cache.
+      .then((c) => c.addAll(files.map((file) =>
+        new Request(new URL(file, self.registration.scope), { cache: 'reload' }),
+      )))
       .then(() => self.skipWaiting()),
   )
 self.onactivate = (e) =>

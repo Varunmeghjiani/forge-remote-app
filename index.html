@@ -7,16 +7,16 @@
   <meta name="referrer" content="no-referrer" />
   <meta
     http-equiv="Content-Security-Policy"
-    content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https: 'self'; frame-src https:; object-src 'none'; base-uri 'none'"
+    content="default-src 'self'; style-src 'self' 'sha256-YjaKGiklmzC6wjXA513HAMmzus8VE61XCOT+SmwNZWA='; img-src 'self' data:; connect-src 'self' https://api.github.com; frame-src https:; object-src 'none'; base-uri 'none'; form-action 'none'"
   />
   <title>Forge Remote</title>
-  <link rel="manifest" href="manifest.webmanifest" /><link
-    rel="apple-touch-icon"
-    href="apple-touch-icon.png"
-  /><link rel="icon" href="icon-192.png" /><link rel="stylesheet" href="style.css" />
-  <main><img src="forge.svg" alt="Opening Forge" /></main>
-  <nav></nav>
-  <dialog></dialog>
-  <output role="status"></output>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="icon" href="icon-192.png" />
+  <link rel="stylesheet" href="style.css" />
+  <main><img src="forge.svg" alt="Opening Forge Remote" /></main>
+  <nav aria-label="Main"></nav>
+  <dialog aria-labelledby="dialog-title"></dialog>
+  <output role="status" aria-live="polite"></output>
   <script type="module" src="app.js"></script>
 </html>
